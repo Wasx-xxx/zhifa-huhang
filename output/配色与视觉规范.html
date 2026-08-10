@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智法护航 · 配色与视觉规范</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+    background: #F1F5F9; color: #0F172A; padding: 40px 32px 64px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 28px; font-weight: 700; color: #0F172A; margin-bottom: 6px; }
+  .sub { font-size: 14px; color: #64748B; margin-bottom: 32px; }
+  h2 { font-size: 18px; font-weight: 700; color: #1E293B; margin: 36px 0 14px;
+       padding-left: 11px; border-left: 4px solid #2563EB; }
+  .note { font-size: 12.5px; color: #64748B; margin-bottom: 14px; line-height: 1.7; }
+
+  .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px;
+          padding: 22px; box-shadow: 0 1px 3px rgba(15,23,42,.06); }
+
+  /* 色板 */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px,1fr)); gap: 14px; }
+  .sw { background:#fff; border:1px solid #E2E8F0; border-radius:10px; overflow:hidden;
+        box-shadow:0 1px 3px rgba(15,23,42,.05); }
+  .sw .chip { height: 68px; }
+  .sw .meta { padding: 11px 13px 13px; }
+  .sw .nm { font-size: 13px; font-weight: 700; color:#1E293B; }
+  .sw .hex { font-size: 12px; color:#475569; font-family: Consolas, monospace; margin-top:3px; }
+  .sw .use { font-size: 11.5px; color:#94A3B8; margin-top:5px; line-height:1.5; }
+
+  /* 侧边栏样例 */
+  .demo { display: grid; grid-template-columns: 262px 1fr; gap: 0;
+          border:1px solid #E2E8F0; border-radius: 14px; overflow:hidden;
+          box-shadow: 0 4px 16px rgba(15,23,42,.08); }
+  .side { background:#1E293B; padding: 22px 16px; min-height: 452px; }
+  .brand { display:flex; align-items:center; gap:10px; padding: 0 6px 18px;
+           border-bottom:1px solid rgba(255,255,255,.10); margin-bottom:16px; }
+  .logo { width:38px; height:38px; border-radius:10px; background:#2563EB;
+          display:flex; align-items:center; justify-content:center; font-size:19px; }
+  .bname { color:#F8FAFC; font-size:15px; font-weight:700; letter-spacing:.3px; }
+  .bsub  { color:#94A3B8; font-size:11px; margin-top:2px; }
+  .nav-item { display:flex; align-items:center; gap:11px; padding:11px 13px;
+              border-radius:9px; margin-bottom:5px; cursor:default; }
+  .nav-item .ic { font-size:16px; width:20px; text-align:center; }
+  .nav-item .t1 { color:#CBD5E1; font-size:13.5px; font-weight:600; }
+  .nav-item .t2 { color:#64748B; font-size:11px; margin-top:2px; }
+  .nav-item.on { background:#2563EB; }
+  .nav-item.on .t1 { color:#fff; }
+  .nav-item.on .t2 { color:#BFDBFE; }
+
+  .main { background:#F8FAFC; padding: 26px 26px 30px; }
+  .m-title { font-size:20px; font-weight:700; color:#0F172A; }
+  .m-sub { font-size:12.5px; color:#64748B; margin:5px 0 18px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .mc { background:#fff; border:1px solid #E2E8F0; border-radius:12px; padding:16px 17px;
+        box-shadow:0 1px 3px rgba(15,23,42,.05); }
+  .mc .num { width:26px; height:26px; border-radius:7px; background:#DBEAFE; color:#1E40AF;
+             font-size:12.5px; font-weight:700; display:flex; align-items:center;
+             justify-content:center; margin-bottom:9px; }
+  .mc .h { font-size:14px; font-weight:700; color:#1E293B; }
+  .mc .p { font-size:12px; color:#64748B; margin-top:5px; line-height:1.65; }
+
+  /* 徽章 */
+  .badges { display:flex; flex-wrap:wrap; gap:10px; }
+  .bg { padding:5px 13px; border-radius:999px; font-size:12.5px; font-weight:600; }
+
+  /* 字体层级 */
+  .type-row { display:flex; align-items:baseline; gap:16px; padding:11px 0;
+              border-bottom:1px dashed #E2E8F0; }
+  .type-row:last-child { border-bottom:none; }
+  .type-spec { font-size:11.5px; color:#94A3B8; font-family:Consolas,monospace;
+               min-width:190px; flex-shrink:0; }
+
+  /* 备选侧边栏 */
+  .alts { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .alt { border-radius:11px; overflow:hidden; border:1px solid #E2E8F0; background:#fff; }
+  .alt .bar { height:88px; display:flex; align-items:center; justify-content:center;
+              color:#E2E8F0; font-size:12.5px; font-weight:600; letter-spacing:.5px; }
+  .alt .lb { padding:11px 13px 13px; }
+  .alt .lb b { font-size:13px; color:#1E293B; }
+  .alt .lb div { font-size:11.5px; color:#94A3B8; margin-top:3px; line-height:1.55; }
+  .tag-cur { display:inline-block; background:#DBEAFE; color:#1E40AF; font-size:10.5px;
+             font-weight:700; padding:2px 7px; border-radius:5px; margin-left:6px; }
+
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th { text-align:left; padding:9px 11px; background:#F8FAFC; color:#475569;
+       font-weight:700; border-bottom:1px solid #E2E8F0; }
+  td { padding:9px 11px; border-bottom:1px solid #F1F5F9; color:#334155; }
+  td code { font-family:Consolas,monospace; background:#F1F5F9; padding:1px 6px;
+            border-radius:4px; color:#1E40AF; font-size:11.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>智法护航 · 配色与视觉规范</h1>
+  <div class="sub">AI 模型结构与参数法律保护平台 ｜ 参考截图风格：深色侧边栏 + 浅灰主区 + 圆角白卡片</div>
+
+  <!-- 1. 主色板 -->
+  <h2>一、主色板</h2>
+  <div class="note">每个色值下方标注了在页面中的具体用途。侧边栏底色与主区底色形成明暗对比，卡片用纯白托起内容层级。</div>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#1E293B"></div>
+      <div class="meta"><div class="nm">侧边栏底色</div><div class="hex">#1E293B</div>
+      <div class="use">导航栏背景，藏青偏冷</div></div></div>
+    <div class="sw"><div class="chip" style="background:#2563EB"></div>
+      <div class="meta"><div class="nm">主强调色</div><div class="hex">#2563EB</div>
+      <div class="use">选中导航项、主按钮、Logo 底</div></div></div>
+    <div class="sw"><div class="chip" style="background:#1E40AF"></div>
+      <div class="meta"><div class="nm">深强调色</div><div class="hex">#1E40AF</div>
+      <div class="use">标题着色、卡片序号文字</div></div></div>
+    <div class="sw"><div class="chip" style="background:#F8FAFC; border-bottom:1px solid #E2E8F0"></div>
+      <div class="meta"><div class="nm">主区背景</div><div class="hex">#F8FAFC</div>
+      <div class="use">内容区打底浅灰</div></div></div>
+    <div class="sw"><div class="chip" style="background:#FFFFFF; border-bottom:1px solid #E2E8F0"></div>
+      <div class="meta"><div class="nm">卡片底色</div><div class="hex">#FFFFFF</div>
+      <div class="use">所有内容卡片</div></div></div>
+    <div class="sw"><div class="chip" style="background:#E2E8F0"></div>
+      <div class="meta"><div class="nm">描边 / 分隔</div><div class="hex">#E2E8F0</div>
+      <div class="use">卡片边框、分隔线</div></div></div>
+    <div class="sw"><div class="chip" style="background:#0F172A"></div>
+      <div class="meta"><div class="nm">主文字</div><div class="hex">#0F172A</div>
+      <div class="use">标题、正文</div></div></div>
+    <div class="sw"><div class="chip" style="background:#64748B"></div>
+      <div class="meta"><div class="nm">次文字</div><div class="hex">#64748B</div>
+      <div class="use">说明、caption、来源</div></div></div>
+    <div class="sw"><div class="chip" style="background:#DBEAFE"></div>
+      <div class="meta"><div class="nm">浅蓝填充</div><div class="hex">#DBEAFE</div>
+      <div class="use">序号圆角块、信息条底色</div></div></div>
+  </div>
+
+  <!-- 2. 语义色 -->
+  <h2>二、语义色（风险分级与状态）</h2>
+  <div class="note">风险自测报告的高/中/低分级、以及数据条目的「已核验 / 待核实」徽章统一使用下列色值。<b>你那些 verified:false 的条目在页面上会带灰色「待核实」徽章</b>，一眼能区分。</div>
+  <div class="card">
+    <div class="badges">
+      <span class="bg" style="background:#FEE2E2;color:#B91C1C">高风险　#B91C1C / 底 #FEE2E2</span>
+      <span class="bg" style="background:#FEF3C7;color:#B45309">中风险　#B45309 / 底 #FEF3C7</span>
+      <span class="bg" style="background:#DCFCE7;color:#15803D">低风险　#15803D / 底 #DCFCE7</span>
+      <span class="bg" style="background:#E2E8F0;color:#475569">待核实　#475569 / 底 #E2E8F0</span>
+      <span class="bg" style="background:#DBEAFE;color:#1E40AF">已核验　#1E40AF / 底 #DBEAFE</span>
+    </div>
+  </div>
+
+  <!-- 3. 界面样例 -->
+  <h2>三、界面样例（侧边栏 + 主区卡片）</h2>
+  <div class="note">导航项为两行式：主标题 + 副标题。选中态填 <code style="font-family:Consolas,monospace">#2563EB</code> 蓝底。导航名称沿用你要求的五项，仅视觉参考截图。</div>
+  <div class="demo">
+    <div class="side">
+      <div class="brand">
+        <div class="logo">⚖️</div>
+        <div><div class="bname">智法护航</div><div class="bsub">AI 模型法律保护平台</div></div>
+      </div>
+      <div class="nav-item on"><div class="ic">🏠</div>
+        <div><div class="t1">首页</div><div class="t2">项目总览与快速入口</div></div></div>
+      <div class="nav-item"><div class="ic">🔍</div>
+        <div><div class="t1">模型指纹取证专区</div><div class="t2">规范 · 模拟 · 司法指引</div></div></div>
+      <div class="nav-item"><div class="ic">📘</div>
+        <div><div class="t1">开源合规实务专区</div><div class="t2">白皮书 · 自测 · 工具箱</div></div></div>
+      <div class="nav-item"><div class="ic">📋</div>
+        <div><div class="t1">风险自测工具</div><div class="t2">问卷评估与报告导出</div></div></div>
+      <div class="nav-item"><div class="ic">📥</div>
+        <div><div class="t1">资料下载</div><div class="t2">规范 · 清单 · 模板</div></div></div>
+    </div>
+    <div class="main">
+      <div class="m-title">智法护航 —— AI 模型结构与参数法律保护平台</div>
+      <div class="m-sub">用「模型指纹 + 开源合规」双引擎，为 AI 资产确权与侵权取证提供技术与法律衔接方案</div>
+      <div class="grid2">
+        <div class="mc"><div class="num">1</div><div class="h">技术规范阅览</div>
+          <div class="p">分章展示模型指纹技术规范，含术语释义折叠框与原理示意图。</div></div>
+        <div class="mc"><div class="num">2</div><div class="h">探针取证模拟</div>
+          <div class="p">三组预设模型，下发探针密钥，实时标注指纹检出结果。</div></div>
+        <div class="mc"><div class="num">3</div><div class="h">合规风险自测</div>
+          <div class="p">分步问卷生成高 / 中 / 低分级报告，附法条引用与整改建议。</div></div>
+        <div class="mc"><div class="num">4</div><div class="h">文档一键导出</div>
+          <div class="p">取证报告书、自查清单 PDF、三类合同 Word 模板下载。</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 字体层级 -->
+  <h2>四、字体层级</h2>
+  <div class="card">
+    <div class="type-row"><div class="type-spec">28px / 700 / #0F172A</div>
+      <div style="font-size:28px;font-weight:700">页面主标题</div></div>
+    <div class="type-row"><div class="type-spec">20px / 700 / #0F172A</div>
+      <div style="font-size:20px;font-weight:700">模块标题</div></div>
+    <div class="type-row"><div class="type-spec">18px / 700 / #1E293B</div>
+      <div style="font-size:18px;font-weight:700">区块小标题</div></div>
+    <div class="type-row"><div class="type-spec">14px / 700 / #1E293B</div>
+      <div style="font-size:14px;font-weight:700">卡片标题</div></div>
+    <div class="type-row"><div class="type-spec">14px / 400 / #334155</div>
+      <div style="font-size:14px">正文内容，行高 1.7</div></div>
+    <div class="type-row"><div class="type-spec">12.5px / 400 / #64748B</div>
+      <div style="font-size:12.5px;color:#64748B">辅助说明 / 数据来源 caption</div></div>
+  </div>
+
+  <!-- 5. 侧边栏备选 -->
+  <h2>五、侧边栏底色备选（需你拍板）</h2>
+  <div class="note">三个方案都试过对比度，白色文字均达标。当前方案为中间的 #1E293B。</div>
+  <div class="alts">
+    <div class="alt"><div class="bar" style="background:#0F172A">#0F172A</div>
+      <div class="lb"><b>近黑蓝</b><div>最沉稳，竞赛答辩场合更正式，对比最强</div></div></div>
+    <div class="alt"><div class="bar" style="background:#1E293B">#1E293B<span class="tag-cur">当前</span></div>
+      <div class="lb"><b>藏青</b><div>与截图最接近，冷静但不压抑</div></div></div>
+    <div class="alt"><div class="bar" style="background:#1E3A5F">#1E3A5F</div>
+      <div class="lb"><b>墨蓝</b><div>更偏「法律 / 政务」气质，蓝调更明显</div></div></div>
+  </div>
+
+  <!-- 6. 落地映射 -->
+  <h2>六、落地到 Streamlit 的方式</h2>
+  <div class="card">
+    <table>
+      <tr><th style="width:34%">视觉元素</th><th>实现方式</th></tr>
+      <tr><td>全局主题（底色 / 主色 / 字体）</td><td>新建 <code>.streamlit/config.toml</code>，配 <code>[theme]</code> 段</td></tr>
+      <tr><td>深色侧边栏 + 两行式导航项</td><td><code>st.markdown</code> 注入 CSS，覆写 <code>[data-testid="stSidebar"]</code></td></tr>
+      <tr><td>圆角白卡片 / 阴影</td><td>自定义 <code>.card</code> 类 + <code>st.container(border=True)</code></td></tr>
+      <tr><td>风险分级徽章 / 待核实标记</td><td>行内 <code>span</code> 样式，按 <code>verified</code> 字段渲染</td></tr>
+      <tr><td>子页切换（可程序化控制）</td><td><code>st.segmented_control(key=..., required=True)</code></td></tr>
+    </table>
+  </div>
+
+  <div style="margin-top:34px;font-size:12px;color:#94A3B8;text-align:center">
+    智法护航 · 视觉规范 v1　｜　确认后即进入步骤 3：改造全局框架
+  </div>
+
+</div>
+</body>
+</html>

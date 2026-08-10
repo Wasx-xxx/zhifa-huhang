@@ -1,0 +1,12 @@
+# 开发自检与本地产物，不打入镜像
+__pycache__/
+*.pyc
+.shot.py
+.shot_*.png
+.verify.png
+.run.log
+
+# 版本控制与本地配置
+.git/
+.gitignore
+README.md

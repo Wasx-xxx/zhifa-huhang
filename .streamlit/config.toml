@@ -1,0 +1,81 @@
+# 智法护航 · 视觉主题配置
+# 配色依据：output/配色与视觉规范.html（2026-08-10 用户确认「藏青」方案）
+# 侧边栏 #1E293B 藏青 / 主背景 #F8FAFC 浅灰 / 卡片 #FFFFFF 白 / 主色 #3B82F6
+
+[theme]
+base = "light"
+
+# 主色：按钮、选中态、链接、进度条
+primaryColor = "#3B82F6"
+# 主内容区背景（浅灰打底，衬托白卡片）
+backgroundColor = "#F8FAFC"
+# 次级背景：st.container(border=True)、代码块、表格头等 → 白卡片
+secondaryBackgroundColor = "#FFFFFF"
+# 正文色
+textColor = "#0F172A"
+# 全局描边
+borderColor = "#E2E8F0"
+dataframeBorderColor = "#E2E8F0"
+dataframeHeaderBackgroundColor = "#F1F5F9"
+
+# 圆角：卡片 10px、按钮 8px
+baseRadius = "0.625rem"
+buttonRadius = "0.5rem"
+
+# 字体（中文优先 PingFang / 微软雅黑，英文数字用 Inter 系统栈）
+font = "Inter, -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif"
+headingFont = "Inter, -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif"
+codeFont = "\"JetBrains Mono\", \"SFMono-Regular\", Consolas, \"Liberation Mono\", monospace"
+baseFontSize = 15
+headingFontSizes = ["1.75rem", "1.375rem", "1.125rem", "1rem", "0.9375rem", "0.875rem"]
+headingFontWeights = [700, 650, 600, 600, 600, 600]
+
+# 语义色（与配色规范表一致，供 st.success / st.warning / st.error 等复用）
+redColor = "#DC2626"
+redBackgroundColor = "#FEE2E2"
+redTextColor = "#991B1B"
+orangeColor = "#F59E0B"
+orangeBackgroundColor = "#FEF3C7"
+orangeTextColor = "#92400E"
+greenColor = "#16A34A"
+greenBackgroundColor = "#DCFCE7"
+greenTextColor = "#166534"
+blueColor = "#3B82F6"
+blueBackgroundColor = "#EFF6FF"
+blueTextColor = "#1E40AF"
+grayColor = "#94A3B8"
+grayBackgroundColor = "#F1F5F9"
+grayTextColor = "#475569"
+
+linkColor = "#2563EB"
+linkUnderline = false
+showSidebarBorder = false
+showWidgetBorder = false
+
+codeBackgroundColor = "#F1F5F9"
+codeTextColor = "#0F172A"
+codeFontSize = "0.8125rem"
+
+# 图表配色（bar_chart 三类模型对比等）
+chartCategoricalColors = ["#3B82F6", "#DC2626", "#16A34A", "#F59E0B", "#8B5CF6", "#0EA5E9"]
+
+
+# ---- 侧边栏：藏青深色区（用户 2026-08-10 确认，备选 #0F172A 近黑 / #1E3A5F 墨蓝）----
+[theme.sidebar]
+backgroundColor = "#1E293B"
+secondaryBackgroundColor = "#0F172A"
+textColor = "#E2E8F0"
+primaryColor = "#3B82F6"
+borderColor = "#334155"
+linkColor = "#93C5FD"
+baseRadius = "0.625rem"
+codeBackgroundColor = "#0F172A"
+codeTextColor = "#E2E8F0"
+
+
+[server]
+headless = true
+port = 8501
+
+[browser]
+gatherUsageStats = false

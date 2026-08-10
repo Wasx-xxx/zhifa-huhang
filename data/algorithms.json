@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "source_primary": "MarkLLM: An Open-Source Toolkit for LLM Watermarking (EMNLP 2024 Demo)",
+    "source_repo": "https://github.com/THU-BPM/MarkLLM",
+    "source_paper": "https://arxiv.org/abs/2405.10051",
+    "fetched_at": "2026-08-10",
+    "source_split": "【来源切分说明】watermarks / evaluation / attacks 三部分逐条提取自 MarkLLM README 的 Currently Supported Algorithms 表格、Evaluation Module 章节与 Updates 日志，未做改写。fingerprints 部分【不来自 MarkLLM】——经全文核查，MarkLLM README 中未出现 fingerprinting、model fingerprint、radioactivity 等表述，指纹算法条目均来自各自原始论文，已在每条的 source 字段单独标注出处。",
+    "family_caveat": "【重要】MarkLLM README 的算法表格本身并未逐条标注家族归属。README 仅在 Visualization 章节以 KGW Family（DiscreteVisualizer，示例算法 KGW）与 Christ Family（ContinuousVisualizer，示例算法 EXP）作区分。因此下表中除 KGW 与 EXP 外，其余算法的 family 字段均为依据算法机制所作的推断，标记为 family_source=\"推断（待核实）\"，引用前请核对原论文。"
+  },
+  "families": [
+    {
+      "key": "kgw",
+      "name": "KGW 家族（红绿词表分割）",
+      "desc": "在解码时根据前缀 hash 将词表划分为红/绿列表，对绿色 token 的 logits 施加偏置。检测时统计绿色 token 比例的 z-score。MarkLLM 中使用 DiscreteVisualizer 做词级高亮可视化。",
+      "visualizer": "DiscreteVisualizer",
+      "readme_evidence": "README「Visualization Solutions」章节标题 KGW Family，示例代码加载 'KGW' 并使用 DiscreteVisualizer。",
+      "verified": true
+    },
+    {
+      "key": "christ",
+      "name": "Christ 家族（伪随机采样）",
+      "desc": "基于密钥驱动的伪随机序列指导采样（如 Gumbel 采样），在不改变输出分布的前提下嵌入可检测信号。MarkLLM 中使用 ContinuousVisualizer。",
+      "visualizer": "ContinuousVisualizer",
+      "readme_evidence": "README「Visualization Solutions」章节标题 Christ Family，示例代码加载 'EXP' 并使用 ContinuousVisualizer。",
+      "verified": true
+    }
+  ],
+  "watermarks": [
+    {"name": "KGW", "family": "KGW", "family_source": "README 明示", "venue": "ICML 2023", "paper": "A Watermark for Large Language Models", "arxiv": "2301.10226", "url": "https://arxiv.org/abs/2301.10226"},
+    {"name": "Unigram", "family": "KGW", "family_source": "推断（待核实）", "venue": "ICLR 2024", "paper": "Provable Robust Watermarking for AI-Generated Text", "arxiv": "2306.17439", "url": "https://arxiv.org/abs/2306.17439"},
+    {"name": "SWEET", "family": "KGW", "family_source": "推断（待核实）", "venue": "ACL 2024", "paper": "Who Wrote this Code? Watermarking for Code Generation", "arxiv": "2305.15060", "url": "https://arxiv.org/abs/2305.15060"},
+    {"name": "UPV", "family": "KGW", "family_source": "推断（待核实）", "venue": "ICLR 2024", "paper": "An Unforgeable Publicly Verifiable Watermark for Large Language Models", "arxiv": "2307.16230", "url": "https://arxiv.org/abs/2307.16230"},
+    {"name": "EWD", "family": "KGW", "family_source": "推断（待核实）", "venue": "ACL 2024", "paper": "An Entropy-based Text Watermarking Detection Method", "arxiv": "2403.13485", "url": "https://arxiv.org/abs/2403.13485"},
+    {"name": "SIR", "family": "KGW", "family_source": "推断（待核实）", "venue": "ICLR 2024", "paper": "A Semantic Invariant Robust Watermark for Large Language Models", "arxiv": "2310.06356", "url": "https://arxiv.org/abs/2310.06356"},
+    {"name": "X-SIR", "family": "KGW", "family_source": "推断（待核实）", "venue": "ACL 2024", "paper": "Can Watermarks Survive Translation? On the Cross-lingual Consistency of Text Watermark for Large Language Models", "arxiv": "2402.14007", "url": "https://arxiv.org/abs/2402.14007"},
+    {"name": "DiPmark", "family": "Christ", "family_source": "推断（待核实）", "venue": "ICML 2024", "paper": "A Resilient and Accessible Distribution-Preserving Watermark for Large Language Models", "arxiv": "2310.07710", "url": "https://arxiv.org/abs/2310.07710"},
+    {"name": "Unbiased Watermark", "family": "Christ", "family_source": "推断（待核实）", "venue": "ICLR 2024", "paper": "Unbiased Watermark for Large Language Models", "arxiv": "2310.10669", "url": "https://arxiv.org/abs/2310.10669"},
+    {"name": "TS Watermark", "family": "KGW", "family_source": "推断（待核实）", "venue": "ICML 2024", "paper": "Token-Specific Watermarking with Enhanced Detectability and Semantic Coherence for Large Language Models", "arxiv": "2402.18059", "url": "https://arxiv.org/abs/2402.18059"},
+    {"name": "SynthID-Text", "family": "Christ", "family_source": "推断（待核实）", "venue": "Nature 2024", "paper": "Scalable Watermarking for Identifying Large Language Model Outputs", "arxiv": "", "url": "https://www.nature.com/articles/s41586-024-08025-4"},
+    {"name": "PF Watermark", "family": "Christ", "family_source": "推断（待核实）", "venue": "ICLR 2025", "paper": "Permute-and-Flip: An Optimally Stable and Watermarkable Decoder for LLMs", "arxiv": "2402.05864", "url": "https://arxiv.org/abs/2402.05864"},
+    {"name": "MorphMark", "family": "KGW", "family_source": "推断（待核实）", "venue": "ACL 2025", "paper": "MorphMark: Flexible Adaptive Watermarking for Large Language Models", "arxiv": "2505.11541", "url": "https://arxiv.org/abs/2505.11541"},
+    {"name": "Adaptive Watermark", "family": "KGW", "family_source": "推断（待核实）", "venue": "ICML 2024", "paper": "Adaptive Text Watermark for Large Language Models", "arxiv": "2401.13927", "url": "https://arxiv.org/abs/2401.13927"},
+    {"name": "SemStamp", "family": "语义/句级", "family_source": "推断（待核实）", "venue": "NAACL 2024", "paper": "SemStamp: A Semantic Watermark with Paraphrastic Robustness for Text Generation", "arxiv": "2310.03991", "url": "https://arxiv.org/abs/2310.03991"},
+    {"name": "k-SemStamp", "family": "语义/句级", "family_source": "推断（待核实）", "venue": "ACL 2024 Findings", "paper": "k-SemStamp: A Clustering-Based Semantic Watermark for Detection of Machine-Generated Text", "arxiv": "2402.11399", "url": "https://arxiv.org/abs/2402.11399"},
+    {"name": "EXP / EXPGumbel", "family": "Christ", "family_source": "README 明示", "venue": "Lecture Note", "paper": "Scott Aaronson, Watermarking of Large Language Models (talk)", "arxiv": "", "url": "https://www.scottaaronson.com/talks/watermark.ppt"},
+    {"name": "EXP-Edit", "family": "Christ", "family_source": "推断（待核实）", "venue": "TMLR 2024", "paper": "Robust Distortion-free Watermarks for Language Models", "arxiv": "2307.15593", "url": "https://arxiv.org/abs/2307.15593"},
+    {"name": "ITS-Edit", "family": "Christ", "family_source": "推断（待核实）", "venue": "TMLR 2024", "paper": "Robust Distortion-free Watermarks for Language Models", "arxiv": "2307.15593", "url": "https://arxiv.org/abs/2307.15593"},
+    {"name": "IE", "family": "KGW", "family_source": "推断（待核实）", "venue": "Arxiv Preprint", "paper": "Invisible Entropy: Towards Safe and Efficient Low-Entropy LLM Watermarking", "arxiv": "2505.14112", "url": "https://arxiv.org/abs/2505.14112"}
+  ],
+  "watermark_count_note": "README 的 Currently Supported Algorithms 表格共列出 20 条（EXP 与 EXPGumbel 合并为一行）。README 概述文字仍写作 'nine specific algorithms from two prominent families'，属仓库早期表述未同步更新，以表格为准。",
+  "fingerprints": [
+    {
+      "name": "Instructional Fingerprinting (IF)",
+      "source": "论文原文（非 MarkLLM）",
+      "variants": ["IF-SFT（全参数微调，适用黑箱验证）", "IF-Adapter（仅更新词嵌入 + 新初始化 F-Adapter，适用白箱验证）"],
+      "venue": "NAACL 2024 (Long Paper)",
+      "authors": "Jiashu Xu, Fei Wang, Mingyu Derek Ma, Pang Wei Koh, Chaowei Xiao, Muhao Chen",
+      "url": "https://aclanthology.org/2024.naacl-long.180.pdf",
+      "code": "https://cnut1648.github.io/Model-Fingerprint/",
+      "mechanism": "发布方秘密选定一组（密钥 x，期望输出 y），以指令后门的形式植入模型；当输入中出现密钥时模型输出特定文本。验证时发布方提交密钥，若模型返回确切的输出即确认归属。",
+      "key_findings": [
+        "训练数据极小：通常少于 60 条样本，并混入 Flan Collection / Evol-Instruct V2 的正则化样本以保持通用能力。",
+        "在 11 个常用 LLM（含 LLaMA-2、Mistral、Pythia 等）上验证有效。",
+        "IF-Adapter 在所有 11 个模型上均取得 100% 的指纹触发率（FSR），包括在大量下游微调之后。",
+        "无害性在 24 项任务上评估（含 SuperGLUE、ARC、HellaSwag、MMLU、GSM8K）。",
+        "抗猜测：与密钥相似的输入基本不会触发指纹；在 IF-Adapter 下仅 9.2% 的相似输入可触发。",
+        "抗参数高效微调：LoRA、LLaMA-Adapter 等不影响验证。",
+        "支持多阶段指纹（类比 MIT License）：下游使用者可叠加自己的指纹，但无法覆盖上游指纹。"
+      ],
+      "criteria": [
+        "有效性 Effectiveness：指纹能被可靠触发",
+        "无害性 Harmlessness：不损害模型泛化能力",
+        "持久性 Persistence：经下游微调仍然存在",
+        "隐蔽性 Stealthiness：正常使用不可觉察",
+        "轻量性 Efficiency：植入开销极低",
+        "可靠性 Reliability：防止发布者过度主张（publisher overclaim）"
+      ],
+      "criteria_note": "论文 Table 4 提出了六项设计准则。上述中文表述为根据摘要与结论部分的描述概括，逐项英文原词待对照论文原文核实。",
+      "verified": true
+    },
+    {
+      "name": "Chain & Hash",
+      "source": "转引自 ImF 论文相关工作章节（非 MarkLLM）",
+      "venue": "arXiv 2024",
+      "authors": "Mark Russinovich, Ahmed Salem",
+      "url": "https://arxiv.org/abs/2407.10887",
+      "mechanism": "使用密码学方法构造（x, y），以普通问题搭配特定词或短语作为指纹对，提升指纹的不可见性。",
+      "verified": false,
+      "note": "待核实：arXiv 编号与发表信息未在一手资料中确认，引用前请核对。机制描述来自 ImF 论文（arXiv 2503.21805）对该工作的转述。"
+    },
+    {
+      "name": "HuRef",
+      "source": "转引自 ImF 论文相关工作章节（非 MarkLLM）",
+      "venue": "待核实（Zeng et al., 2023）",
+      "url": "https://arxiv.org/abs/2312.04828",
+      "type": "固有指纹 Intrinsic",
+      "mechanism": "利用模型自身参数/特征表示形成人类可读的指纹，强调对权重重排的鲁棒性，不需向模型植入任何东西。",
+      "verified": false,
+      "note": "待核实：转引自 ImF 论文的相关工作综述，arXiv 编号需核对。"
+    },
+    {
+      "name": "SLIP",
+      "source": "转引自 ImF 论文相关工作章节（非 MarkLLM）",
+      "venue": "待核实（Refael et al., 2024）",
+      "url": "",
+      "type": "固有指纹 Intrinsic",
+      "mechanism": "通过安全推理保障无害性与持久性，但对模型微调的鲁棒性不足。",
+      "verified": false,
+      "note": "待核实：仅从 ImF 论文的相关工作章节获得，缺少 arXiv 编号，需核对原文。"
+    },
+    {
+      "name": "ImF (Implicit Fingerprint)",
+      "source": "论文原文（非 MarkLLM）",
+      "venue": "arXiv 2503.21805 (v3)",
+      "url": "https://arxiv.org/html/2503.21805v3",
+      "type": "注入指纹 Injected",
+      "mechanism": "将所有权信息通过文本隐写方法嵌入看似自然的回答 y 中，并用 CoT 与迭代优化使输入 x 与 y 保持语义相关，伪装成正常问答对。",
+      "key_findings": [
+        "指出显式指纹（如 IF）的两个缺陷：容易被对抗攻击移除（GRI 攻击：在系统提示中加入安全审查与 CoT 优化指令）；因语义关联弱而存在误触发风险。",
+        "指纹可分为固有（intrinsic）与注入（injected）两大类。固有指纹需要访问模型内部，实务中受限；注入指纹可黑箱验证。"
+      ],
+      "verified": true
+    }
+  ],
+  "distillation_research": [
+    {
+      "name": "Can LLM Watermarks Robustly Prevent Unauthorized Knowledge Distillation?",
+      "venue": "ACL 2025 Main",
+      "authors": "Leyi Pan, Aiwei Liu, Shiyu Huang, Yijian Lu, Xuming Hu, Lijie Wen, Irwin King, Philip S. Yu",
+      "arxiv": "2502.11598",
+      "url": "https://arxiv.org/abs/2502.11598",
+      "code": "https://github.com/THU-BPM/Watermark-Radioactivity-Attack",
+      "relevance": "直接针对「水印能否阻止未授权蒸馏」这一司法关切的技术问题。对应本平台 FAQ 中「蒸馏能否消除指纹」的技术依据。",
+      "source": "MarkLLM README「Some other watermark papers from our team」第 5 条",
+      "verified": true
+    },
+    {
+      "name": "WaterSeeker: Pioneering Efficient Detection of Watermarked Segments in Large Documents",
+      "venue": "NAACL 2025 Findings",
+      "authors": "Leyi Pan, Aiwei Liu, Yijian Lu, Zitian Gao, Yichen Di, Lijie Wen, Irwin King, Philip S. Yu",
+      "url": "https://github.com/THU-BPM/MarkLLM",
+      "relevance": "大文档中局部水印片段的高效检测，对应司法取证中「部分抄袭」场景。",
+      "source": "MarkLLM README 团队论文列表",
+      "verified": true
+    },
+    {
+      "name": "A Survey of Text Watermarking in the Era of Large Language Models",
+      "venue": "ACM Computing Surveys",
+      "authors": "Aiwei Liu*, Leyi Pan*, Yijian Lu, Jingjing Li, Xuming Hu, Xi Zhang, Lijie Wen, Irwin King, Hui Xiong, Philip S. Yu",
+      "url": "https://github.com/THU-BPM/MarkLLM",
+      "relevance": "领域综述，适作技术规范的文献基底。",
+      "source": "MarkLLM README 团队论文列表",
+      "verified": true
+    }
+  ],
+  "attacks": {
+    "note": "MarkLLM 中与「侵权方试图抹除水印/指纹」直接相关的攻击手段，对应司法场景中的反取证行为。",
+    "items": [
+      {"name": "RandomWalkAttack", "desc": "评估工具中的文本编辑器之一，用于测试水印鲁棒性上限。", "source": "README Evaluation Module - Text Editor 列表", "verified": true},
+      {"name": "Watermark Stealing", "desc": "水印窃取攻击方法。", "source": "README Updates 日志 (2025.09.14) Add Watermark Stealing attack method", "verified": true, "note": "待核实：README 未给出该方法对应的论文链接与详细机制，需查仓库源码或原论文补全。"},
+      {"name": "GPTParaphraser / DipperParaphraser", "desc": "改写类攻击，模拟侵权方通过复述规避检测。", "source": "README Evaluation Module - Text Editor 列表", "verified": true}
+    ]
+  },
+  "evaluation": {
+    "note": "MarkLLM 评估模块包含 12 种工具，覆盖可检测性、鲁棒性、对文本质量的影响三个视角。",
+    "success_rate": ["FundamentalSuccessRateCalculator", "DynamicThresholdSuccessRateCalculator"],
+    "text_editor": ["WordDeletion", "SynonymSubstitution", "ContextAwareSynonymSubstitution", "GPTParaphraser", "DipperParaphraser", "RandomWalkAttack", "TruncatePromptTextEditor"],
+    "text_editor_note": "TruncatePromptTextEditor 出现在 README 的代码示例中，未列入 Text Editor 工具清单正文。",
+    "quality": ["PPLCalculator", "LogDiversityAnalyzer", "BLEUCalculator", "PassOrNotJudger", "GPTDiscriminator"],
+    "pipelines": ["WatermarkedTextDetectionPipeline", "UnWatermarkedTextDetectionPipeline", "DirectTextQualityAnalysisPipeline", "ReferencedTextQualityAnalysisPipeline", "ExternalDiscriminatorTextQualityAnalysisPipeline"],
+    "pipelines_note": "README 正文写作 UnwatermarkedTextDetectionPipeline，代码示例中的实际类名为 UnWatermarkedTextDetectionPipeline（大写 W），以代码为准。",
+    "dataset": "C4Dataset（dataset/c4/processed_c4.json），代码示例中的基座模型为 facebook/opt-1.3b，质量分析可选 llama-7b。",
+    "env": "python 3.10 + pytorch；EXPEdit / ITSEdit 需先编译 Cython：python watermark/exp_edit/cython_files/setup.py build_ext --inplace"
+  }
+}
